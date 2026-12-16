@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<script src="https://cesium.com/downloads/cesiumjs/releases/1.120/Build/Cesium/Cesium.js"></script>
+<link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.120/Build/Cesium/Widgets/widgets.css">
+<style>html,body,#c{margin:0;height:100%;background:#000;overflow:hidden}
+#bar{position:fixed;bottom:14px;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:9}
+button{font:15px sans-serif;color:#fff;background:#1a2040;border:1px solid #4a5aa8;border-radius:16px;padding:9px 14px}</style></head>
+<body><div id="c"></div>
+<button onclick="location.href='index.html'" style="position:fixed;top:12px;left:12px;z-index:9">← सौर मंडल</button>
+<div id="bar"><button onclick="show('earth')">🌍 पृथ्वी</button><button onclick="show('moon')">🌕 चाँद</button><button onclick="show('mars')">🔴 मंगल</button><button id="live" onclick="live()">🛰 आज की इमेज</button></div>
+<script>
+// Free token: https://ion.cesium.com  (Access Tokens)
+const TOKEN = 'YOUR_CESIUM_ION_TOKEN', HAS = TOKEN !== 'YOUR_CESIUM_ION_TOKEN';
+Cesium.Ion.defaultAccessToken = TOKEN;
+const TREK = 'https://trek.nasa.gov/tiles/';
+const BODY = {
+  moon: {e: Cesium.Ellipsoid.MOON, url: TREK + 'Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/{z}/{y}/{x}.jpg', z: 7},
+  mars: {e: new Cesium.Ellipsoid(3396190, 3396190, 3376200), url: TREK + 'Mars/EQ/Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/{z}/{y}/{x}.jpg', z: 6}
+};
+const opt = {baseLayerPicker:false, geocoder:false, homeButton:false, sceneModePicker:false, navigationHelpButton:false,
+  animation:false, timeline:false, fullscreenButton:false, infoBox:false, selectionIndicator:false};
+let v, cur = 'earth', liveLayer;
+async function show(b) {
+  cur = b; if (v) v.destroy(); liveLayer = null;
+  document.getElementById('live').style.display = b == 'earth' ? '' : 'none';
+  if (b == 'earth') {
+    Cesium.Ellipsoid.default = Cesium.Ellipsoid.WGS84;
+    if (HAS) {
+      v = new Cesium.Viewer('c', {...opt, baseLayer: Cesium.ImageryLayer.fromWorldImagery(), terrain: Cesium.Terrain.fromWorldTerrain()});
+      v.scene.primitives.add(await Cesium.createOsmBuildingsAsync()); // 3D buildings
+    } else { // no token: free satellite imagery (no 3D buildings)
+      v = new Cesium.Viewer('c', {...opt, baseLayer: new Cesium.ImageryLayer(new Cesium.UrlTemplateImageryProvider({
+        url: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        maximumLevel: 19, credit: 'Esri, Maxar, Earthstar Geographics'}))});
+    }
+  } else {
+    const o = BODY[b]; Cesium.Ellipsoid.default = o.e;
+    v = new Cesium.Viewer('c', {...opt, globe: new Cesium.Globe(o.e),
+      baseLayer: new Cesium.ImageryLayer(new Cesium.UrlTemplateImageryProvider({
+        url: o.url, tilingScheme: new Cesium.GeographicTilingScheme({ellipsoid: o.e}), maximumLevel: o.z,
+        credit: 'NASA/JPL/USGS - Solar System Trek'}))});
+    v.scene.skyAtmosphere.show = false; v.scene.globe.showGroundAtmosphere = false;
+  }
+}
+function live() { // NASA GIBS: latest daily satellite image (yesterday, UTC)
+  if (cur != 'earth') return;
+  if (liveLayer) { v.imageryLayers.remove(liveLayer); liveLayer = null; return; }
+  const d = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  liveLayer = v.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
+    url: 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/' + d + '/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',
+    maximumLevel: 8, credit: 'NASA GIBS / EOSDIS'}));
+}
+show(new URLSearchParams(location.search).get('b') || 'earth');
+</script></body></html>
