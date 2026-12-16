@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>सौर मंडल और स्काई मैप</title>
+<title>अंतरिक्ष दर्शन</title>
 <meta name="claude:search" content="Hindi space explorer in one page. A 3D solar system with real planet textures, plus a live sky map that shows stars, constellations, the Moon, planets and galaxies in their real positions for your location when you point your phone at the sky. Similar to Solar System Scope and Stellarium.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -31,14 +31,123 @@ a.bt{font:inherit;color:inherit;background:#1a2040;border:1px solid #33407a;bord
 #k_loc{position:fixed;top:calc(env(safe-area-inset-top,0px) + 84px);left:12px;font-size:11px;color:#8f9bd0;pointer-events:none}
 #k_chips{position:fixed;left:0;right:0;bottom:8px;display:flex;gap:6px;overflow-x:auto;padding:0 10px 4px}
 #k_chips button{flex:none;font-size:13px}
-#k_card{position:fixed;left:10px;right:10px;bottom:58px;max-width:420px;background:#0b1030ee;border:1px solid #33407a;border-radius:16px;padding:12px 14px;display:none;font-size:14px;line-height:1.5}
+#k_card{position:fixed;left:10px;right:10px;bottom:58px;max-width:420px;max-height:62vh;overflow-y:auto;background:#0b1030ee;border:1px solid #33407a;border-radius:16px;padding:12px 14px;display:none;font-size:14px;line-height:1.5}
 #k_card h2{margin:0 0 4px;font-size:18px}
 #k_card .b{display:flex;gap:8px;margin-top:8px}
 
 #top,#card,#bar,#k_top,#k_card,#k_chips,#k_loc{z-index:5}.l{z-index:2}
+#app #stars{position:fixed;inset:0;width:100%;height:100%}
+#app .screen{position:fixed;inset:0;transition:opacity .7s,transform .7s}
+#app #splash{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:5}
+#app #splash svg{width:140px;height:140px;filter:drop-shadow(0 0 26px #5b7bffaa)}
+#app h1{margin:18px 0 4px;font-size:36px;font-weight:800;background:linear-gradient(90deg,#9fb4ff,#e0c8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#app .tag{color:var(--mu);font-size:14px;margin-bottom:34px}
+#app .bar{width:190px;height:4px;border-radius:4px;background:#ffffff18;overflow:hidden}
+#app .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c1),#c4a0ff);animation:ld 2.4s ease forwards}
+@keyframes ld{to{width:100%}}
+#app #start{margin-top:26px;opacity:0;animation:fi .6s 2.5s forwards;font:600 16px inherit;color:#fff;background:linear-gradient(90deg,var(--c1),var(--c2));border:0;border-radius:26px;padding:13px 34px;box-shadow:0 8px 30px #3b5bff66}
+@keyframes fi{to{opacity:1}}
+#app #home{z-index:4;opacity:0;pointer-events:none;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 96px);transform:translateY(24px)}
+#app .hd{display:flex;justify-content:space-between;align-items:center}
+#app .hd small{color:var(--mu);font-size:13px}
+#app .hd b{font-size:22px}
+#app .hd .lg{width:42px;height:42px}
+#app .hero{position:relative;overflow:hidden;height:200px;margin-top:16px;border-radius:26px;border:1px solid #ffffff1f;background:linear-gradient(135deg,#0f1a50,#1b1054 60%,#2c1258)}
+#app .hero .t{position:relative;z-index:2;padding:18px;max-width:62%}
+#app .hero small{color:#b9c4ff;font-size:12px;letter-spacing:.5px}
+#app .hero h2{margin:4px 0 10px;font-size:22px;line-height:1.25}
+#app .chip{display:inline-block;font-size:12px;background:#ffffff18;border-radius:12px;padding:4px 9px;margin:0 4px 6px 0}
+#app .big{position:absolute;right:-46px;top:-8px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#86b8ff,#2a5bd6 46%,#0a1c66 82%);box-shadow:inset -34px -22px 64px #000b,0 0 70px #3b5bff66;overflow:hidden}
+#app .big:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,#ffffff00 0 22px,#ffffff30 22px 34px,#ffffff00 34px 60px);animation:dr 18s linear infinite;border-radius:50%}
+@keyframes dr{to{background-position:420px 0}}
+#app .btn{font:600 13px inherit;color:#fff;border:0;border-radius:18px;padding:9px 14px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+#app h3{margin:22px 4px 10px;font-size:15px;color:#c7d0ff}
+#app .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#app .tile{border-radius:22px;padding:14px;height:116px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #ffffff18;cursor:pointer;position:relative;overflow:hidden}
+#app .tile .e{font-size:30px}
+#app .tile b{font-size:15px}
+#app .tile span{display:block;font-size:11px;color:#ffffffb0;margin-top:2px}
+#app .t1{background:linear-gradient(145deg,#2a1b6e,#14103a)}
+#app .t2{background:linear-gradient(145deg,#0f3a73,#0a1633)}
+#app .t3{background:linear-gradient(145deg,#0d5a55,#0a1f2a)}
+#app .t4{background:linear-gradient(145deg,#6a2a1c,#1c0f16)}
+#app .row{display:flex;gap:14px;overflow-x:auto;padding:2px 4px 8px}
+#app .pl{flex:none;text-align:center;font-size:12px;color:#cfd8ff;cursor:pointer}
+#app .orb{display:block;width:56px;height:56px;border-radius:50%;margin:0 auto 6px;box-shadow:inset -9px -7px 16px #000b,0 0 14px #ffffff12;position:relative}
+#app .sat:after{content:"";position:absolute;left:-14px;right:-14px;top:22px;height:12px;border:2px solid #e6d3a0aa;border-radius:50%;transform:rotate(-18deg)}
+#app .rp{display:block;margin:22px auto 0;background:none;border:1px solid #ffffff2a;color:var(--mu);border-radius:16px;padding:8px 14px;font:12px inherit}
+#app nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:6;display:flex;justify-content:space-around;padding:8px 6px;border-radius:24px;background:#0b1030dd;border:1px solid #ffffff1c;backdrop-filter:blur(12px);transform:translateY(120px);transition:transform .6s .3s}
+#app nav a{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mu);gap:2px;padding:4px 10px;border-radius:14px}
+#app nav a.a{color:#fff;background:#3b5bff40}
+#app nav a i{font-style:normal;font-size:20px}
+#app #info{position:fixed;inset:0;z-index:10;background:#04050cf2;backdrop-filter:blur(8px);overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .35s;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px calc(env(safe-area-inset-bottom,0px) + 24px)}
+#app #info.o{opacity:1;pointer-events:auto}
+#app .ic{max-width:420px;margin:0 auto;text-align:center;position:relative}
+#app .ic .x{position:absolute;right:0;top:0;font-size:16px;color:#fff;background:#ffffff18;border:0;border-radius:50%;width:38px;height:38px}
+#app .il{width:96px;height:96px;margin-top:26px;filter:drop-shadow(0 0 20px #5b7bffaa)}
+#app .ic h2{margin:10px 0 2px;font-size:26px;background:linear-gradient(90deg,#9fb4ff,#e0c8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#app .sb{color:var(--mu);font-size:13px;margin-bottom:20px}
+#app .cd{text-align:left;background:linear-gradient(145deg,#141c4d,#0c1030);border:1px solid #ffffff1c;border-radius:20px;padding:14px 16px;margin-top:12px}
+#app .cd small{display:block;color:var(--mu);font-size:12px;margin-bottom:4px}
+#app .cd b{font-size:20px}
+#app .cd a,#app .cd .em{display:block;color:#cfd8ff;text-decoration:none;font-size:15px;padding:7px 0}
+#app .cd .em{color:#8f9bd0}
+#app .cd summary{font-size:14px;color:#cfd8ff}
+#app .ver{margin-top:26px;color:var(--mu);font-size:12px}
+#app .cd p{font-size:12px;line-height:1.6;color:#aeb9ea;margin:8px 0 0}
+#app .screen{position:fixed;inset:0}
+#app #home{opacity:1;pointer-events:auto;transform:none}
+#app nav{transform:none}
+#app #splash{opacity:1}
+#app #start{animation:fi .6s 2.4s forwards}
+#app .vin{animation:vin .6s ease}
+@keyframes vin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+:root{--mu:#8f9bd0;--c1:#3b5bff;--c2:#9a6bff}
 </style></head><body>
-<div id="vA">
-<div id="top"><h1>☀️ सौर मंडल एक्सप्लोरर<small id="dd" style="display:block;font-size:11px;color:#8f9bd0;font-weight:400"></small></h1><div><button onclick="goSky()">🔭 स्काई मैप</button> <button id="bo" class="on">कक्षा</button> <button id="bn" class="on">नाम</button></div></div>
+<div id="app"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pg" cx="32%" cy="28%"><stop offset="0" stop-color="#b9ccff"/><stop offset=".5" stop-color="#4a6bff"/><stop offset="1" stop-color="#1a1d6b"/></radialGradient><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#8fa8ff" stop-opacity=".2"/><stop offset=".5" stop-color="#e6d9ff"/><stop offset="1" stop-color="#8fa8ff" stop-opacity=".2"/></linearGradient></defs></svg><canvas id="stars"></canvas>
+<div id="vS" style="display:block"><section id="splash" class="screen">
+ <svg viewBox="0 0 120 120" aria-label="लोगो">
+  
+  <ellipse cx="60" cy="60" rx="54" ry="16" fill="none" stroke="url(#rg)" stroke-width="3" transform="rotate(-22 60 60)" opacity=".9"/>
+  <circle cx="60" cy="60" r="30" fill="url(#pg)"/>
+  <path d="M30 62 q30 -12 60 4" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>
+  <ellipse cx="60" cy="60" rx="54" ry="16" fill="none" stroke="url(#rg)" stroke-width="3" transform="rotate(-22 60 60)" stroke-dasharray="0 60 100 200"/>
+  <g><circle cx="108" cy="46" r="4.5" fill="#ffd36b"><animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="6s" repeatCount="indefinite"/></circle></g>
+ </svg>
+ <h1>अंतरिक्ष दर्शन</h1>
+ <div class="tag">ब्रह्मांड, आपकी जेब में</div>
+ <div class="bar"><i></i></div>
+ <button id="start">शुरू करो</button>
+</section></div>
+<div id="vH" style="display:none"><main id="home" class="screen">
+ <div class="hd"><div><small>नमस्ते 👋</small><br><b>आज क्या देखोगे?</b></div>
+  <svg class="lg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="30" fill="url(#pg)"/><ellipse cx="60" cy="60" rx="54" ry="16" fill="none" stroke="#cdbdff" stroke-width="4" transform="rotate(-22 60 60)"/></svg></div>
+ <div class="hero"><div class="big"></div>
+  <div class="t"><small id="hht">आज रात</small><h2>आसमान तुम्हारे ऊपर</h2>
+   <div id="hch"></div>
+   <button class="btn" onclick="goSky()">🔭 स्काई मैप खोलो</button></div></div>
+ <h3>खोजो</h3>
+ <div class="grid">
+  <div class="tile t1" onclick="goSolar()"><div class="e">🪐</div><div><b>सौर मंडल</b><span>3D में घूमते ग्रह</span></div></div>
+  <div class="tile t2" onclick="goSky()"><div class="e">🔭</div><div><b>स्काई मैप</b><span>तारे, ग्रह, आकाशगंगा</span></div></div>
+  <div class="tile t3" onclick="location.href='earth.html?b=earth'"><div class="e">🌍</div><div><b>पृथ्वी का नक्शा</b><span>गली तक ज़ूम</span></div></div>
+  <div class="tile t4" onclick="location.href='earth.html?b=moon'"><div class="e">🌕</div><div><b>चाँद और मंगल</b><span>असली सतह</span></div></div>
+ </div>
+ <h3>ग्रहों की सतह</h3>
+ <div class="row" id="pls"></div>
+</main>
+<nav><a class="a"><i>🏠</i>होम</a><a onclick="goSolar()"><i>🪐</i>सौर मंडल</a><a onclick="goSky()"><i>🔭</i>स्काई</a><a onclick="location.href='earth.html?b=earth'"><i>🌍</i>नक्शा</a><a onclick="info()"><i>ⓘ</i>जानकारी</a></nav></div>
+<div id="info"><div class="ic"><button class="x" onclick="document.getElementById('info').classList.remove('o')">✕</button>
+ <svg viewBox="0 0 120 120" class="il"><circle cx="60" cy="60" r="30" fill="url(#pg)"/><ellipse cx="60" cy="60" rx="54" ry="16" fill="none" stroke="#cdbdff" stroke-width="4" transform="rotate(-22 60 60)"/></svg>
+ <h2>अंतरिक्ष दर्शन</h2><div class="sb">ब्रह्मांड, आपकी जेब में</div>
+ <div class="cd"><small>डिज़ाइन और निर्माण</small><b>युगलेश</b></div>
+ <div class="cd"><small>संपर्क करें</small><div id="ct"></div></div>
+ <details class="cd"><summary>तस्वीरों और डेटा का श्रेय</summary><p>ग्रहों की सतह की टेक्सचर: Solar System Scope (CC BY 4.0), NASA/JPL/USGS के आँकड़ों पर आधारित। अंतरिक्ष की तस्वीरें: NASA, ESA, ESO, NOIRLab और Wikimedia Commons। तारों का कैटलॉग: Hipparcos। नक्शे: Cesium, Esri, OpenStreetMap, NASA GIBS, NASA Solar System Trek।</p></details>
+<div class="ver">संस्करण 1.0</div>
+</div></div>
+</div>
+<div id="vA" style="display:none">
+<div id="top"><div style="display:flex;gap:8px;align-items:center"><button onclick="goHome()">🏠</button><h1>सौर मंडल<small id="dd" style="display:block;font-size:11px;color:#8f9bd0;font-weight:400"></small></h1></div><div style="display:flex;gap:6px"><button onclick="goSky()">🔭</button><button onclick="showCredits()">ⓘ</button><button id="bo" class="on">कक्षा</button><button id="bn" class="on">नाम</button></div></div>
 <div id="card"></div>
 <div id="bar"><div id="chips"></div><div id="sp"><button id="pp">⏸</button><button id="td">आज</button><input id="sl" type="range" min="0" max="200" value="3"><span id="st"></span></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -88,10 +197,41 @@ const all=document.createElement('button');all.textContent='🌌 सब';all.onc
 const belt=new THREE.Group();{const a=[];for(let i=0;i<1800;i++){const r=28+Math.random()*4.5,u=Math.random()*6.283;a.push(Math.cos(u)*r,(Math.random()-.5)*.8,Math.sin(u)*r)}const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(a,3));belt.add(new THREE.Points(bg,new THREE.PointsMaterial({color:0x9a9a9a,size:1.5,sizeAttenuation:false})))}S.add(belt);
 const MO=[[5,.28,4.8,1.769,'#e3c36b'],[5,.25,6.2,3.551,'#d8d2c4'],[5,.4,7.9,7.155,'#a89f8f'],[5,.37,10,16.69,'#6e675c'],[6,.45,8.5,15.95,'#d9a84f']].map(m=>{const s=new THREE.Mesh(new THREE.SphereGeometry(m[1],16,12),new THREE.MeshLambertMaterial({color:m[4]}));S.add(s);return{s,j:m[0],r:m[2],p:m[3]}});
 let lastds='';const dd=document.getElementById('dd');document.getElementById('td').onclick=()=>{t=0};
+
+const HI='https://cdn.jsdelivr.net/gh/Haninehr/Solar-System-Project@main/textures/',RAWU='https://raw.githubusercontent.com/Haninehr/Solar-System-Project/main/textures/';
+const HF={0:'8k_sun.jpg',1:'8k_mercury.jpg',2:'4k_venus_atmosphere.jpg',3:'8k_earth.jpg',4:'2k_mars.jpg',5:'8k_jupiter.jpg',6:'2k_saturn.jpg',7:'2k_uranus.jpg',8:'2k_neptune.jpg'};
+const SF={0:'8k_sun.jpg',1:'8k_mercury.jpg',2:'8k_venus_surface.jpg',5:'8k_jupiter.jpg',6:'2k_saturn.jpg',7:'2k_uranus.jpg',8:'2k_neptune.jpg'};
+const MAXT=Math.min(R.capabilities.maxTextureSize,(navigator.deviceMemory||4)>=6?8192:4096);
+function loadImg(f,cb){const u=[HI+f,RAWU+f];let i=0;(function t(){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>cb(im);im.onerror=()=>{if(++i<u.length)t()};im.src=u[i]})()}
+function fit(im,mx){const w=im.naturalWidth,h=im.naturalHeight;if(w<=mx)return im;const c=document.createElement('canvas');c.width=mx;c.height=Math.round(h*mx/w);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c}
+const hiT={};
+function release(k){const t=hiT[k];if(!t)return;const m=D[k].m;m.material.map=D[k].lo||null;if(k==0)m.material.color.set(D[0].c);m.material.needsUpdate=true;t.dispose();hiT[k]=null}
+function upgrade(j){for(const k in hiT)if(+k!==j)release(+k);if(j<0||hiT[j]!==undefined||!HF[j])return;hiT[j]=null;
+ loadImg(HF[j],im=>{if(foc!==j){delete hiT[j];return}const src=fit(im,MAXT),t=src===im?new THREE.Texture(im):new THREE.CanvasTexture(src);t.needsUpdate=true;t.anisotropy=8;const m=D[j].m;D[j].lo=m.material.map;m.material.map=t;if(j==0)m.material.color.set(0xffffff);m.material.needsUpdate=true;hiT[j]=t})}
+const NOTE={0:'सूर्य पर ठोस सतह नहीं होती। यह उसकी चमकती बाहरी परत की तस्वीर है।',1:'बुध की सतह का नक्शा, असली अंतरिक्ष यानों की तस्वीरों पर आधारित। हर तरफ़ गड्ढे ही गड्ढे हैं।',2:'शुक्र की सतह का नक्शा, रडार आँकड़ों पर आधारित। घने बादलों के कारण सतह कैमरे से नहीं दिखती, इसलिए रंग अनुमानित हैं।',5:'बृहस्पति पर ठोस सतह नहीं है। यह उसके बादलों की ऊपरी परत का नक्शा है।',6:'शनि पर ठोस सतह नहीं है। यह उसके बादलों की ऊपरी परत का नक्शा है।',7:'अरुण पर ठोस सतह नहीं है। यह उसकी बादलों की परत है, जो लगभग एक-सी चिकनी दिखती है।',8:'वरुण पर ठोस सतह नहीं है। यह उसकी बादलों की परत का नक्शा है।'};
+let svs=1,svx=0,svy=0,svmin=1;const svp=new Map();
+function surfaceView(j){let o=document.getElementById('sv');
+ if(!o){o=document.createElement('div');o.id='sv';o.style.cssText='position:fixed;inset:0;z-index:30;background:#000;overflow:hidden;touch-action:none;display:none';
+  o.innerHTML='<div id="svi" style="position:absolute;left:0;top:0;transform-origin:0 0"></div><div id="svt" style="position:fixed;left:12px;right:70px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);font-size:13px;line-height:1.5;background:#000a;padding:8px 10px;border-radius:12px"></div><button id="svx" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;font-size:16px">✕</button>';
+  document.getElementById('vA').appendChild(o);
+  const I=()=>document.getElementById('svi'),ap=()=>{I().style.transform='translate('+svx+'px,'+svy+'px) scale('+svs+')'};
+  const zoom=(k,mx,my)=>{const n=Math.max(svmin,Math.min(svmin*16,svs*k));svx=mx-(mx-svx)*n/svs;svy=my-(my-svy)*n/svs;svs=n;ap()};
+  o.addEventListener('pointerdown',e=>{if(e.target.id=='svx')return;o.setPointerCapture(e.pointerId);svp.set(e.pointerId,e)});
+  o.addEventListener('pointermove',e=>{const p=svp.get(e.pointerId);if(!p)return;
+   if(svp.size==2){const[a,b]=[...svp.values()],d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);svp.set(e.pointerId,e);const[c,d]=[...svp.values()],d1=Math.hypot(c.clientX-d.clientX,c.clientY-d.clientY);zoom(d1/d0,(c.clientX+d.clientX)/2,(c.clientY+d.clientY)/2);return}
+   svx+=e.clientX-p.clientX;svy+=e.clientY-p.clientY;svp.set(e.pointerId,e);ap()});
+  const up=e=>svp.delete(e.pointerId);o.addEventListener('pointerup',up);o.addEventListener('pointercancel',up);
+  o.addEventListener('wheel',e=>zoom(1-e.deltaY*.001,e.clientX,e.clientY),{passive:true});
+  document.getElementById('svx').onclick=()=>{o.style.display='none';I().innerHTML=''};
+  o._ap=ap}
+ const I=document.getElementById('svi'),T=document.getElementById('svt');I.innerHTML='';T.textContent='लोड हो रहा है…';o.style.display='block';
+ loadImg(SF[j],im=>{const el=fit(im,MAXT);el.style.display='block';I.appendChild(el);const w=el.width||el.naturalWidth,h=el.height||el.naturalHeight;svmin=svs=Math.min(innerWidth/w,innerHeight/h);svx=(innerWidth-w*svs)/2;svy=(innerHeight-h*svs)/2;o._ap();T.textContent=NOTE[j]+' उंगलियों से ज़ूम और घुमाओ।'})}
+window.surfaceView=surfaceView;
+
 let th=.6,ph=1.1,dist=140,wd=140,foc=-1,tg=new THREE.Vector3();
-function pick(j){foc=j;wd=j<0?140:(j==0?34:D[j].r*6+5);
+function pick(j){foc=j;upgrade(j);wd=j<0?140:(j==0?34:D[j].r*6+5);
  const c=document.getElementById('card');if(j<0){c.style.display='none';return}
- const p=D[j];let h='<h2>'+p.n+'</h2>';for(let i=0;i<p.i.length;i+=2)h+='<div><span>'+p.i[i]+'</span><b>'+p.i[i+1]+'</b></div>';const Z={3:[['earth','🌍 पृथ्वी का नक्शा'],['moon','🌕 चाँद की सतह']],4:[['mars','🔴 मंगल की सतह']]}[j];if(Z)h+='<div style="border:0;gap:8px;justify-content:flex-start;padding-top:8px">'+Z.map(z=>'<button onclick="location.href=\'earth.html?b='+z[0]+'\'">'+z[1]+'</button>').join('')+'</div>';c.innerHTML=h;c.style.display='block'}
+ const p=D[j];let h='<h2>'+p.n+'</h2>';for(let i=0;i<p.i.length;i+=2)h+='<div><span>'+p.i[i]+'</span><b>'+p.i[i+1]+'</b></div>';const Z={3:[['earth','🌍 पृथ्वी का नक्शा'],['moon','🌕 चाँद की सतह']],4:[['mars','🔴 मंगल की सतह']]}[j];let bt='';if(Z)bt=Z.map(z=>'<button onclick="location.href=\'earth.html?b='+z[0]+'\'">'+z[1]+'</button>').join('');else if(SF[j])bt='<button onclick="surfaceView('+j+')">🔍 सतह देखो</button>';if(bt)h+='<div style="border:0;gap:8px;justify-content:flex-start;padding-top:8px">'+bt+'</div>';c.innerHTML=h;c.style.display='block'}
 const ps=new Map();let pd=0;
 const cv=R.domElement;
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ps.set(e.pointerId,e);pd=0});
@@ -124,10 +264,10 @@ function loop(n){requestAnimationFrame(loop);if(VA.style.display=='none'){last=n
 requestAnimationFrame(loop);
 window.solarPick=pick;
 
-})();</script><p style="position:fixed;right:8px;top:calc(env(safe-area-inset-top,0px) + 44px);margin:0;font-size:10px;color:#6f7aa8;pointer-events:none">Textures: NASA imagery via three.js examples &amp; threex.planets</p></div>
+})();</script></div>
 <div id="vB" style="display:none">
 <canvas id="k_cv"></canvas>
-<div id="k_top"><button onclick="goSolar()">← सौर मंडल</button><button id="k_bl" class="on">रेखाएँ</button><button id="k_bg" class="on">🌌 आकाशगंगा</button><button id="k_bs" class="on">📱 सेंसर</button><button id="k_bp">📍</button></div>
+<div id="k_top"><button onclick="goHome()">🏠</button><button onclick="goSolar()">← सौर मंडल</button><button id="k_bl" class="on">रेखाएँ</button><button id="k_bg" class="on">🌌 आकाशगंगा</button><button id="k_bs" class="on">📱 सेंसर</button><button id="k_bp">📍</button><button onclick="showCredits()">ⓘ</button></div>
 <div id="k_loc"></div><div id="k_card"></div><div id="k_chips"></div>
 <script>(function(){
 
@@ -193,8 +333,16 @@ const GX=[['🌌 हमारी आकाशगंगा का केंद्
 ['सेंटॉरस A',201.365,-43.019,.5,'करीब 1.3 करोड़ प्रकाश-वर्ष दूर। बीच में धूल की पट्टी वाली आकाशगंगा।'],
 ['स्कल्प्टर आकाशगंगा (NGC 253)',11.888,-25.288,.6,'करीब 1.1 करोड़ प्रकाश-वर्ष दूर। दूरबीन से अच्छी दिखती है।']].map(x=>({n:x[0],v:prec(eq(x[1],x[2])),s:x[3],f:x[4],gx:1}));
 const IT=OB.concat(GX),SOLAR='https://claude.ai/artifact/GaNB68qrF6ZbUVvD1mCnyR';
+let lastH='';
+const FP='https://commons.wikimedia.org/wiki/Special:FilePath/';
+const GI={'एंड्रोमेडा आकाशगंगा (M31)':'Andromeda_Galaxy_(with_h-alpha).jpg','ट्रायंगुलम आकाशगंगा (M33)':'Triangulum_Galaxy_(Messier_33).jpg','बड़ा मैगेलैनिक बादल':'Large_Magellanic_Cloud_(noao0601b).jpg','छोटा मैगेलैनिक बादल':'Deep_View_of_the_Large_and_Small_Magellanic_Clouds.jpg','बोड की आकाशगंगा (M81)':'Messier_81_HST.jpg','व्हर्लपूल आकाशगंगा (M51)':'Messier51_sRGB.jpg','पिनव्हील आकाशगंगा (M101)':'M101_hires_STScI-PRC2006-10a.jpg','सोंब्रेरो आकाशगंगा (M104)':'M104_ngc4594_sombrero_galaxy_hi-res.jpg','सेंटॉरस A':'Centaurus_A.jpg','स्कल्प्टर आकाशगंगा (NGC 253)':'NGC_253.jpg'};
+GX.forEach(x=>{if(GI[x.n])x.file=GI[x.n]});
+function gimg(x,k){const key='im_'+k;if(x[key]!==undefined)return x[key];x[key]=null;const im=new Image();im.onload=()=>{x[key]=im};im.onerror=()=>{x[key]=null};im.src=FP+encodeURIComponent(x.file)+'?width='+(k=='t'?500:900);return null}
+function zoomTo(it){fov=Math.max(8,Math.min(40,it.s*5));if(!(useS&&dev)&&it.q){yaw=Math.atan2(it.q[0],it.q[1]);pit=Math.asin(it.q[2])}}
+window.skyBig=src=>{let o=document.getElementById('k_ov');if(!o){o=document.createElement('div');o.id='k_ov';o.style.cssText='position:fixed;inset:0;z-index:20;background:#000;display:flex;align-items:center;justify-content:center';o.innerHTML='<img style="max-width:100%;max-height:100%"><button style="position:absolute;top:14px;right:14px">✕</button>';o.onclick=()=>{o.style.display='none'};document.getElementById('vB').appendChild(o)}o.firstChild.src=src.replace(/width=\d+/,'width=1600');o.style.display='flex'};
 function calc(){const r=posAll(jd0());r.forEach((x,i)=>{OB[i].v=x.v;OB[i].dist=x.dist})}
 calc();
+window.skyNow=()=>{calc();const L=lst();const r=OB.map(o=>{const q=enu(o.v,L);return{n:o.n,alt:Math.asin(q[2])/R}});const e=Math.acos(Math.max(-1,Math.min(1,dt(OB[0].v,OB[1].v))));return{moon:Math.round((1-Math.cos(e))/2*100),list:r}};
 // camera
 let useS=true,dev=null,yaw=0,pit=.6,fov=60,sel=null,showL=true,showG=true;
 const mix=(a,b)=>a.map((x,i)=>x+(b[i]-x)*.3);
@@ -217,7 +365,7 @@ function draw(){requestAnimationFrame(draw);if(document.getElementById("vB").sty
  hits=[];
  for(const it of IT){const q=enu(it.v,Ls);it.q=q;it.alt=Math.asin(q[2])/R;it.az=(Math.atan2(q[0],q[1])/R+360)%360;const p=pj(q);it.p=p;if(!p)continue;
   const dim=q[2]<0?.4:1;g.globalAlpha=dim;
-  if(it.gx){const r=Math.max(6,it.s*R*F);const gr=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r);gr.addColorStop(0,'rgba(190,170,255,.6)');gr.addColorStop(1,'rgba(190,170,255,0)');g.fillStyle=gr;if(showG){g.beginPath();g.arc(p[0],p[1],r,0,6.3);g.fill();g.fillStyle='#c9bfff';g.font='11px system-ui';g.fillText(it.n,p[0]+8,p[1]+r*.3+12);hits.push(it)}}
+  if(it.gx){const r=Math.max(6,it.s*R*F);const gr=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r);gr.addColorStop(0,'rgba(190,170,255,.6)');gr.addColorStop(1,'rgba(190,170,255,0)');g.fillStyle=gr;if(showG){g.beginPath();g.arc(p[0],p[1],r,0,6.3);g.fill();const pw=2*it.s*R*F*1.25;if(it.file&&pw>=24&&p[0]>-pw&&p[0]<W+pw&&p[1]>-pw&&p[1]<H+pw){const tm=gimg(it,'t');if(tm){const ph=pw*(tm.naturalHeight/tm.naturalWidth);g.globalCompositeOperation='lighter';g.drawImage(tm,p[0]-pw/2,p[1]-ph/2,pw,ph);g.globalCompositeOperation='source-over'}}g.strokeStyle='#c9bfffaa';g.lineWidth=1;g.beginPath();g.arc(p[0],p[1],Math.max(r,9)+3,0,6.3);g.stroke();g.fillStyle='#c9bfff';g.font='11px system-ui';g.fillText(it.n,p[0]+8,p[1]+r*.3+12);hits.push(it)}}
   else{const r=it.r?it.r*Math.min(1.8,zs):Math.max(9,.27*R*F);g.fillStyle=it.c;if(!it.r){const gl=g.createRadialGradient(p[0],p[1],r*.6,p[0],p[1],r*2.4);gl.addColorStop(0,it.c+'88');gl.addColorStop(1,it.c+'00');g.fillStyle=gl;g.beginPath();g.arc(p[0],p[1],r*2.4,0,6.3);g.fill();g.fillStyle=it.c}
    g.beginPath();g.arc(p[0],p[1],r,0,6.3);g.fill();g.fillStyle='#fff';g.font='bold 12px system-ui';g.fillText(it.n,p[0]+r+5,p[1]+4);hits.push(it)}}
  g.globalAlpha=1;
@@ -239,19 +387,37 @@ const bs=document.getElementById('k_bs');
 document.getElementById('k_bl').onclick=e=>{showL=!showL;e.target.classList.toggle('on',showL)};
 document.getElementById('k_bg').onclick=e=>{showG=!showG;e.target.classList.toggle('on',showG)};
 bs.onclick=()=>{if(useS){if(dev){const L=nm(dev.L);yaw=Math.atan2(L[0],L[1]);pit=Math.asin(L[2])}useS=false;bs.textContent='✋ टच';bs.classList.remove('on')}else{useS=true;bs.textContent='📱 सेंसर';bs.classList.add('on')}};
-function pick(it){sel=it;card()}window.skyPick=pick;
+function pick(it){sel=it;lastH='';if(it&&it.gx)zoomTo(it);card()}window.skyPick=pick;
 function card(){const c=document.getElementById('k_card');if(!sel){c.style.display='none';return}
- let h='<h2>'+sel.n+'</h2><div>'+(sel.alt>0?'✅ अभी आसमान में है':'⬇️ अभी क्षितिज के नीचे है, अभी नहीं दिखेगा')+'</div><div>ऊँचाई '+sel.alt.toFixed(0)+'° · दिशा '+dn(sel.az)+'</div>';
+ let h=(sel.file?'<img src="'+FP+encodeURIComponent(sel.file)+'?width=900" onclick="skyBig(this.src)" onerror="this.style.display=\'none\'" style="width:100%;max-height:200px;object-fit:cover;border-radius:10px;margin-bottom:6px"><div style="font-size:10px;color:#8f9bd0">बड़ा देखने के लिए फ़ोटो पर टैप करो।</div>':'')+'<h2>'+sel.n+'</h2><div>'+(sel.alt>0?'✅ अभी आसमान में है':'⬇️ अभी क्षितिज के नीचे है, अभी नहीं दिखेगा')+'</div><div>ऊँचाई '+sel.alt.toFixed(0)+'° · दिशा '+dn(sel.az)+'</div>';
  if(!sel.gx){const i=OB.indexOf(sel);if(i==1){const e=Math.acos(dt(OB[0].v,OB[1].v));h+='<div>रोशन हिस्सा: '+Math.round((1-Math.cos(e))/2*100)+'% · दूरी करीब '+Math.round(sel.dist/1000)+' हज़ार km</div>'}else h+='<div>पृथ्वी से दूरी: '+(sel.dist/1e7).toFixed(1)+' करोड़ km</div>'}
- h+='<div>'+sel.f+'</div><div class="b">'+(sel.sp?'<button onclick="goSolar('+sel.sp.slice(2)+')">🔭 पास से देखो</button>':'')+'<button onclick="skyPick(null)">बंद करो</button></div>';c.innerHTML=h;c.style.display='block'}
+ h+='<div>'+sel.f+'</div><div class="b">'+(sel.sp?'<button onclick="goSolar('+sel.sp.slice(2)+')">🔭 पास से देखो</button>':'')+'<button onclick="skyPick(null)">बंद करो</button></div>';if(h!==lastH){lastH=h;c.innerHTML=h}c.style.display='block'}
 function chips(){const c=document.getElementById('k_chips');c.innerHTML='';OB.forEach(o=>{const b=document.createElement('button');b.textContent=o.n+' '+(o.alt>0?'▲':'▼');b.onclick=()=>pick(o);c.appendChild(b)})}
 function geo(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude;lon=p.coords.longitude;locT='आपकी लोकेशन';tick()},()=>{},{timeout:10000})}
 document.getElementById('k_bp').onclick=geo;geo();setTimeout(geo,6000);
-function tick(){calc();document.getElementById('k_loc').textContent=locT+' · '+new Date().toLocaleTimeString('hi-IN')+' · तारे: Hipparcos (d3-celestial)';chips();card()}
+function tick(){calc();document.getElementById('k_loc').textContent=locT+' · '+new Date().toLocaleTimeString('hi-IN');chips();card()}
 setInterval(tick,1000);setTimeout(tick,300);
 
 })();</script></div>
 <script>
-function goSky(){document.getElementById('vA').style.display='none';document.getElementById('vB').style.display='block'}
-function goSolar(p){document.getElementById('vB').style.display='none';document.getElementById('vA').style.display='block';if(p!=null&&window.solarPick)window.solarPick(p)}
+window.showCredits=()=>{let o=document.getElementById('cr_ov');if(!o){o=document.createElement('div');o.id='cr_ov';o.style.cssText='position:fixed;inset:0;z-index:40;background:#000d;display:flex;align-items:center;justify-content:center;padding:20px';
+ o.innerHTML='<div style="background:#0b1030;border:1px solid #33407a;border-radius:16px;padding:16px;max-width:420px;max-height:80vh;overflow:auto;font-size:13px;line-height:1.6;color:#e8ecff"><b style="font-size:16px">जानकारी और श्रेय</b><p>ग्रहों की सतह की टेक्सचर: Solar System Scope (CC BY 4.0), NASA/JPL/USGS के आँकड़ों पर आधारित।</p><p>अंतरिक्ष की तस्वीरें: NASA, ESA, ESO, NOIRLab और Wikimedia Commons (हर फ़ोटो का अपना लाइसेंस)।</p><p>तारों का कैटलॉग: Hipparcos (d3-celestial)।</p><p>पृथ्वी, चाँद, मंगल के नक्शे (अलग पेज): Cesium, Esri, OpenStreetMap, NASA GIBS, NASA Solar System Trek।</p><p style="color:#8f9bd0">बंद करने के लिए कहीं भी टैप करो।</p></div>';o.onclick=()=>{o.style.display='none'};document.body.appendChild(o)}o.style.display='flex'};
+function show(id){['vS','vH','vA','vB'].forEach(k=>document.getElementById(k).style.display=k==id?'block':'none');window.starsOn=(id=='vS'||id=='vH');document.getElementById('stars').style.display=window.starsOn?'block':'none';const el=document.getElementById(id);el.classList.remove('vin');void el.offsetWidth;if(id=='vH')el.classList.add('vin')}
+function goSky(){show('vB')}
+function goSolar(p){show('vA');if(p!=null&&window.solarPick)window.solarPick(p)}
+function goHome(){show('vH');homeUpdate()}
+function planetGo(j){if(j==4){location.href='earth.html?b=mars';return}goSolar(j);if(window.surfaceView)window.surfaceView(j)}
+window.showCredits=()=>info();
+const CONTACT={email:'yugleshkumar2004@gmail.com',phone:'7417564768'};
+function info(){const c=document.getElementById('ct');c.innerHTML=(CONTACT.email?'<a href="mailto:'+CONTACT.email+'">📧 '+CONTACT.email+'</a>':'')+(CONTACT.phone?'<a href="tel:'+CONTACT.phone+'">📞 '+CONTACT.phone+'</a>':'');document.getElementById('info').classList.add('o')}
+function homeUpdate(){const r=window.skyNow&&window.skyNow();if(!r)return;const up=r.list.slice(2).filter(o=>o.alt>5*Math.PI/180);document.getElementById('hht').textContent=r.list[0].alt>0?'अभी दिन है':'आज रात';document.getElementById('hch').innerHTML='<span class="chip">🌙 चाँद '+r.moon+'% रोशन</span>'+(up.length?up.map(o=>'<span class="chip">✨ '+o.n+'</span>').join(''):'<span class="chip">अभी कोई ग्रह ऊपर नहीं</span>')}
+const PL=[['बुध',1,'radial-gradient(circle at 30% 30%,#c9c0b8,#6f655c)'],['शुक्र',2,'radial-gradient(circle at 30% 30%,#f3e3b5,#a67b3c)'],['मंगल',4,'radial-gradient(circle at 30% 30%,#f08a5c,#7d2c14)'],['बृहस्पति',5,'repeating-linear-gradient(0deg,#c9a37a 0 7px,#9c6b3f 7px 11px,#e6cfa8 11px 16px)'],['शनि',6,'radial-gradient(circle at 30% 30%,#f0dca4,#8d7440)','sat'],['अरुण',7,'radial-gradient(circle at 30% 30%,#b6f0f4,#4aa0aa)'],['वरुण',8,'radial-gradient(circle at 30% 30%,#7f9bff,#1f3aa8)']];
+document.getElementById('pls').innerHTML=PL.map(p=>'<div class="pl" onclick="planetGo('+p[1]+')"><i class="orb '+(p[3]||'')+'" style="background:'+p[2]+'"></i>'+p[0]+'</div>').join('');
+document.getElementById('start').onclick=goHome;
+setInterval(()=>{if(document.getElementById('vH').style.display=='block')homeUpdate()},60000);
+(function(){const cv=document.getElementById('stars'),g=cv.getContext('2d');let W,H,S=[];window.starsOn=true;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;S=Array.from({length:140},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.2,s:Math.random()*.15+.03,p:Math.random()*6}))}
+addEventListener('resize',rs);rs();
+(function f(t){requestAnimationFrame(f);if(!window.starsOn)return;g.clearRect(0,0,W,H);for(const s of S){s.y+=s.s;if(s.y>H){s.y=0;s.x=Math.random()*W}g.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.p));g.fillStyle='#fff';g.beginPath();g.arc(s.x,s.y,s.r,0,6.3);g.fill()}})(0)})();
+if(location.hash=='#home')goHome();
 </script></body></html>

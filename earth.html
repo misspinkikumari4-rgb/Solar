@@ -4,10 +4,11 @@
 <link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.120/Build/Cesium/Widgets/widgets.css">
 <style>html,body,#c{margin:0;height:100%;background:#000;overflow:hidden}
 #bar{position:fixed;bottom:14px;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:9}
-button{font:15px sans-serif;color:#fff;background:#1a2040;border:1px solid #4a5aa8;border-radius:16px;padding:9px 14px}</style></head>
+button{font:15px sans-serif;color:#fff;background:#1a2040;border:1px solid #4a5aa8;border-radius:16px;padding:9px 14px}#cr{display:none;position:fixed;left:10px;right:10px;bottom:70px;background:#0b1030ee;border:1px solid #33407a;border-radius:12px;padding:8px 10px;font-size:11px;color:#cfd8ff;z-index:10;max-height:40vh;overflow:auto}</style></head>
 <body><div id="c"></div>
-<button onclick="location.href='index.html'" style="position:fixed;top:12px;left:12px;z-index:9">← सौर मंडल</button>
-<div id="bar"><button onclick="show('earth')">🌍 पृथ्वी</button><button onclick="show('moon')">🌕 चाँद</button><button onclick="show('mars')">🔴 मंगल</button><button id="live" onclick="live()">🛰 आज की इमेज</button></div>
+<button onclick="location.href='index.html#home'" style="position:fixed;top:12px;left:12px;z-index:9">← सौर मंडल</button>
+<div id="cr"></div>
+<div id="bar"><button onclick="show('earth')">🌍 पृथ्वी</button><button onclick="show('moon')">🌕 चाँद</button><button onclick="show('mars')">🔴 मंगल</button><button id="live" onclick="live()">🛰 आज की इमेज</button><button onclick="var c=document.getElementById('cr');c.style.display=c.style.display=='block'?'none':'block'">ⓘ</button></div>
 <script>
 // Free token: https://ion.cesium.com  (Access Tokens)
 const TOKEN = 'YOUR_CESIUM_ION_TOKEN', HAS = TOKEN !== 'YOUR_CESIUM_ION_TOKEN';
@@ -17,7 +18,7 @@ const BODY = {
   moon: {e: Cesium.Ellipsoid.MOON, url: TREK + 'Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/{z}/{y}/{x}.jpg', z: 7},
   mars: {e: new Cesium.Ellipsoid(3396190, 3396190, 3376200), url: TREK + 'Mars/EQ/Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/{z}/{y}/{x}.jpg', z: 6}
 };
-const opt = {baseLayerPicker:false, geocoder:false, homeButton:false, sceneModePicker:false, navigationHelpButton:false,
+const opt = {creditContainer: document.getElementById('cr'), baseLayerPicker:false, geocoder:false, homeButton:false, sceneModePicker:false, navigationHelpButton:false,
   animation:false, timeline:false, fullscreenButton:false, infoBox:false, selectionIndicator:false};
 let v, cur = 'earth', liveLayer;
 async function show(b) {
